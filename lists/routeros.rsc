@@ -475,6 +475,7 @@ add list=youtube address=192.178.156.0/23
 add list=youtube address=192.178.158.0/24
 add list=youtube address=192.178.162.0/23
 add list=youtube address=192.178.164.0/24
+add list=youtube address=192.178.168.0/24
 add list=youtube address=192.178.170.0/24
 add list=youtube address=192.178.173.0/24
 add list=youtube address=192.178.174.0/24
@@ -649,6 +650,7 @@ add list=youtube address=2404:6800:4000:100e::/64
 add list=youtube address=2404:6800:4000:1010::/64
 add list=youtube address=2404:6800:4000:1015::/64
 add list=youtube address=2404:6800:4000:1017::/64
+add list=youtube address=2404:6800:4000:101b::/64
 add list=youtube address=2404:6800:4000:101d::/64
 add list=youtube address=2404:6800:4000:101f::/64
 add list=youtube address=2404:6800:4000:1025::/64

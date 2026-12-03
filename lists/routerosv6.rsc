@@ -75,6 +75,7 @@ add list=youtube address=2404:6800:4000:100e::/64
 add list=youtube address=2404:6800:4000:1010::/64
 add list=youtube address=2404:6800:4000:1015::/64
 add list=youtube address=2404:6800:4000:1017::/64
+add list=youtube address=2404:6800:4000:101b::/64
 add list=youtube address=2404:6800:4000:101d::/64
 add list=youtube address=2404:6800:4000:101f::/64
 add list=youtube address=2404:6800:4000:1025::/64
