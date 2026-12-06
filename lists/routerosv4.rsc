@@ -506,8 +506,7 @@ add list=youtube address=192.178.237.0/24
 add list=youtube address=192.178.238.0/23
 add list=youtube address=192.179.16.0/23
 add list=youtube address=192.179.18.0/24
-add list=youtube address=192.179.20.0/24
-add list=youtube address=192.179.22.0/23
+add list=youtube address=192.179.20.0/22
 add list=youtube address=192.179.24.0/23
 add list=youtube address=192.179.26.0/24
 add list=youtube address=192.179.30.0/24
