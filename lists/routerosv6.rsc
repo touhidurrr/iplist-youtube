@@ -485,6 +485,7 @@ add list=youtube address=2607:f8b0:4023:3001::/64
 add list=youtube address=2607:f8b0:4023:3003::/64
 add list=youtube address=2607:f8b0:4023:3801::/64
 add list=youtube address=2607:f8b0:4023:3803::/64
+add list=youtube address=2607:f8b0:4023:3805::/64
 add list=youtube address=2607:f8b0:4023:3c01::/64
 add list=youtube address=2607:f8b0:4023:3c03::/64
 add list=youtube address=2607:f8b0:4023:4001::/64
