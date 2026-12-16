@@ -21,7 +21,7 @@ async def check_dns_ip(group, ip):
     print(f'[Failure] {ip} ({group}), Error: {e}')
 
 
-async def main():
+async def launch():
   with open(constants.DNS_RESOLVER_LIST_PATH, mode='r', encoding='utf-8') as f:
     ip_groups = load(f, Loader=Loader)
 
@@ -38,5 +38,10 @@ async def main():
 
   await asyncio.gather(*tasks)
 
+
+def main():
+  asyncio.run(launch())
+
+
 if __name__ == "__main__":
-  asyncio.run(main())
+  main()

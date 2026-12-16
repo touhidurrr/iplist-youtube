@@ -171,7 +171,7 @@ def write_ips(ipv4List: list[IPv4Address], ipv6List: list[IPv6Address]):
     f.write('\n'.join(map(str, ipv6List)) + '\n')
 
 
-async def main():
+async def launch():
   # make a list of ips
   ipv4List, ipv6List = read_ips()
 
@@ -207,5 +207,10 @@ async def main():
   # now write the ips in files
   write_ips(ipv4List, ipv6List)
 
+
+def main():
+  asyncio.run(launch())
+
+
 if __name__ == '__main__':
-  asyncio.run(main())
+  main()

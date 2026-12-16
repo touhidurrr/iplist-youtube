@@ -1,17 +1,29 @@
-[tool.poetry]
+[project]
 name = "iplist-youtube"
-version = "1.0.0"
+version = "1.1.0"
 description = "An attempt to list all Youtube IPs at one place."
-authors = ["Md. Touhidur Rahman <touhidurrr@pm.me>"]
-license = "BSD-3-Clause"
+authors = [{ name = "Md. Touhidur Rahman", email = "touhidurrr@pm.me" }]
+requires-python = ">=3.12"
 readme = "README.md"
-package-mode = false
+license = "BSD-3-Clause"
+classifiers = [
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.12",
+  "Programming Language :: Python :: 3.13",
+  "Programming Language :: Python :: 3.14",
+  "Operating System :: OS Independent",
+]
+dependencies = ["cryptography ~= 51.0", "dnspython ~= 2.9", "pyyaml ~= 6.0"]
 
-[tool.poetry.dependencies]
-python = ">=3.12"
-cryptography = "^51.0.1"
-dnspython = "^2.9.2"
-pyyaml = "^6.0.5"
+[project.scripts]
+list-gen = "list_generator:main"
+cidr-gen = "generate_cidr:main"
+routeros = "router_os_list:main"
+check-dns = "check_dns_servers:main"
+sort-resolvers = "sort_resolvers:main"
+
+[tool.uv]
+package = true
 
 [tool.autopep8]
 in-place = true
@@ -19,8 +31,3 @@ recursive = true
 indent-size = 2
 line-width = 100
 ignore = "E121"
-
-
-[build-system]
-requires = ["poetry-core"]
-build-backend = "poetry.core.masonry.api"
