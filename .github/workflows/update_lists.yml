@@ -26,11 +26,13 @@ jobs:
           version: latest-known
           require-checksums: true
 
+      - name: Setup Python and Check Version
+        run: |
+          uv python install
+          uv run python --version
+
       - name: Install Dependencies
         run: uv sync --all-extras --dev
-
-      - name: Check Python Version
-        run: uv run python --version
 
       - name: Generate IP Lists
         run: uv run list-gen
