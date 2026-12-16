@@ -9,6 +9,9 @@ on:
       - "**.toml"
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   update-lists:
     runs-on: ubuntu-26.04-arm

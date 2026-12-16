@@ -8,6 +8,9 @@ on:
       - .github/workflows/sort_resolvers.yml
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
   sort-dns-resolvers:
     runs-on: ubuntu-26.04-arm

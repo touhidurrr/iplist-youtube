@@ -8,6 +8,9 @@ on:
       - .github/workflows/check_dns_servers.yml
   workflow_dispatch:
 
+permissions:
+  contents: read
+
 jobs:
   check-dns-resolvers:
     runs-on: ubuntu-26.04-arm
