@@ -14,40 +14,29 @@ jobs:
     runs-on: ubuntu-26.04-arm
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: "3.14"
-          check-latest: true
-          cache: "pip"
-
-      - name: Check Python3 Version
-        run: python3 --version
-
-      #      - name: Run list_generator.sh
-      #        run: |
-      #          echo 'previous state ...'
-      #          wc -l ipv?_list.txt
-      #          chmod +x list_generator.sh
-      #          ./src/list_generator.sh
-      #          echo 'new state ...'
-      #          wc -l ipv?_list.txt
+          version: latest-known
+          require-checksums: true
 
       - name: Install Dependencies
-        run: |
-          pip3 install --upgrade pip
-          pip3 install -r requirements.txt
+        run: uv sync --all-extras --dev
 
-      - name: Generating IP Lists
-        run: python3 ./src/list_generator.py
+      - name: Check Python Version
+        run: uv run python --version
 
-      - name: Generating CIDR Lists
-        run: python3 ./src/generate_cidr.py
+      - name: Generate IP Lists
+        run: uv run list-gen
 
-      - name: Generating RouterOS Lists
-        run: python3 ./src/router_os_list.py
+      - name: Generate CIDR Lists
+        run: uv run cidr-gen
+
+      - name: Generate RouterOS Lists
+        run: uv run routeros
 
       - name: Update IP count in README.md
         run: |

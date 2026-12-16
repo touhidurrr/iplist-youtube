@@ -13,25 +13,23 @@ jobs:
     runs-on: ubuntu-26.04-arm
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10.4.2
         with:
-          python-version: "3.14"
-          check-latest: true
-          cache: "pip"
-
-      - name: Check Python3 Version
-        run: python3 --version
+          version: latest-known
+          require-checksums: true
 
       - name: Install Dependencies
-        run: |
-          pip3 install --upgrade pip
-          pip3 install -r requirements.txt
+        run: uv sync --all-extras --dev
+
+      - name: Check Python Version
+        run: uv run python --version
 
       - name: Sort dns_resolvers.yml
-        run: python3 ./src/sort_resolvers.py
+        run: uv run sort-resolvers
 
       - name: Commit changes
         run: |

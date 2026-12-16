@@ -22,8 +22,11 @@ jobs:
           version: latest-known
           require-checksums: true
 
-      - name: Install the project
-        run: uv sync --locked --all-extras --dev
+      - name: Install Dependencies
+        run: uv sync --all-extras --dev
+
+      - name: Check Python Version
+        run: uv run python --version
 
       - name: Check DNS Servers Availability
         run: uv run check-dns
