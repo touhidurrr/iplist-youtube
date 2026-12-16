@@ -1,6 +1,6 @@
 [project]
 name = "iplist-youtube"
-version = "2.0.0"
+version = "2.0.1"
 description = "An attempt to list all Youtube IPs at one place."
 authors = [{ name = "Md. Touhidur Rahman", email = "touhidurrr@pm.me" }]
 requires-python = ">= 3.12"

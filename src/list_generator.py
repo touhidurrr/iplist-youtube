@@ -94,7 +94,7 @@ async def get_ip_fetcher():
   print(f'Loaded {len(resolvers)} DoT resolvers.')
 
   # Limit concurrent connections so 660 domains * 27 resolvers don't exhaust file descriptors
-  sem = asyncio.Semaphore(100)
+  sem = asyncio.Semaphore(512)
 
   async def query_resolver(
       ip: str,
