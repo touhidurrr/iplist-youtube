@@ -13,22 +13,17 @@ jobs:
     runs-on: ubuntu-26.04-arm
 
     steps:
-      - uses: actions/checkout@v7
+      - name: Checkout
+        uses: actions/checkout@v7
 
-      - name: Setup Python
-        uses: actions/setup-python@v7
+      - name: Setup uv
+        uses: astral-sh/setup-uv@v10
         with:
-          python-version: "3.14"
-          check-latest: true
-          cache: "pip"
+          version: latest-known
+          require-checksums: true
 
-      - name: Check Python3 Version
-        run: python3 --version
-
-      - name: Install Dependencies
-        run: |
-          pip3 install --upgrade pip
-          pip3 install -r requirements.txt
+      - name: Install the project
+        run: uv sync --locked --all-extras --dev
 
       - name: Check DNS Servers Availability
-        run: python3 ./src/check_dns_servers.py
+        run: uv run check-dns
