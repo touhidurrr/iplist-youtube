@@ -42,7 +42,7 @@ jobs:
           git config --local user.name 'touhidurrr'
           git add dns_resolvers.yml
           git commit -m 'Sorted `dns_resolvers.yml` [Automated]'
-          git pull --rebase
+          git pull --rebase --autostash
           git push
 
       - name: Check diff

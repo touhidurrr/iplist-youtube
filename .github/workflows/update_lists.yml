@@ -54,8 +54,7 @@ jobs:
           git config --local user.name 'touhidurrr'
           git add lists/ README.md
           git commit -m 'Updated Lists [Automated]'
-          git status
-          git pull --rebase
+          git pull --rebase --autostash
           git push
 
       - name: Check diff
