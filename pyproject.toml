@@ -1,16 +1,13 @@
 [project]
 name = "iplist-youtube"
-version = "1.1.0"
+version = "2.0.0"
 description = "An attempt to list all Youtube IPs at one place."
 authors = [{ name = "Md. Touhidur Rahman", email = "touhidurrr@pm.me" }]
-requires-python = "~= 3.12"
+requires-python = ">= 3.12"
 readme = "README.md"
 license = "BSD-3-Clause"
 classifiers = [
   "Programming Language :: Python :: 3",
-  "Programming Language :: Python :: 3.12",
-  "Programming Language :: Python :: 3.13",
-  "Programming Language :: Python :: 3.14",
   "Operating System :: OS Independent",
 ]
 dependencies = ["cryptography ~= 51.0", "dnspython ~= 2.9", "pyyaml ~= 6.0"]

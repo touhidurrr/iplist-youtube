@@ -2,11 +2,10 @@
 import asyncio
 from ipaddress import IPv4Address, IPv6Address, ip_address
 from os import getenv
-from random import choice, shuffle
-from socket import has_ipv6
+from socket import AF_INET, AF_UNSPEC, SOCK_STREAM, getaddrinfo, has_ipv6
 from urllib.request import urlretrieve as download
 
-from dns import asyncresolver
+from dns import asyncquery, message, rdatatype
 
 import constants
 
@@ -14,71 +13,127 @@ type IP = IPv4Address | IPv6Address
 type IPList = list[IP]
 
 
-def isGlobalIP(ip: IP) -> bool:
+def is_ip(val: str) -> bool:
+  try:
+    ip_address(val)
+    return True
+  except ValueError:
+    return False
+
+
+def is_global_ip(ip: IP) -> bool:
   if isinstance(ip, IPv6Address):
     if ip.ipv4_mapped is not None:
       return False
   return ip.is_global
 
 
-def get_ip_fetcher():
+async def get_resolver_ip(
+    target: str,
+    af: int = AF_UNSPEC,
+    timeout: float = 10.0,
+) -> str | None:
+  try:
+    _, writer = await asyncio.wait_for(
+        asyncio.open_connection(
+            host=target,
+            port=853,
+            family=af,
+            happy_eyeballs_delay=0.25,
+        ),
+        timeout=timeout,
+    )
+    ip = writer.get_extra_info('peername')[0]
+    writer.close()
+    await writer.wait_closed()
+    return ip
+  except Exception:
+    return None
+
+
+async def resolve_resolvers(
+    resolvers: dict[str, list[str]],
+) -> list[tuple[str, str]]:
+  filter_ipv6 = not has_ipv6 or getenv('GITHUB_ACTIONS') == 'true'
+  if filter_ipv6:
+    print('Disabling IPv6...')
+
+  af = AF_INET if filter_ipv6 else AF_UNSPEC
+
+  targets = [
+      target
+      for targets in resolvers.values()
+      for target in targets
+  ]
+
+  print('Processing DoT resolvers...')
+
+  ips = await asyncio.gather(
+      *(get_resolver_ip(target, af=af) for target in targets)
+  )
+
+  return [
+      (ip, target)
+      for ip, target in zip(ips, targets)
+      if ip is not None
+  ]
+
+
+async def get_ip_fetcher():
   from yaml import load
   try:
     from yaml import CLoader as Loader
   except ImportError:
     from yaml import Loader
 
-  ares = asyncresolver.Resolver(configure=False)
-
   # load resolvers from dns_resolvers.yaml
   with open(constants.DNS_RESOLVER_LIST_PATH, mode='r', encoding='utf-8') as resolvers_file:
     dns_resolvers: dict[str, list[str]] = load(resolvers_file, Loader=Loader)
 
-    filter_ipv6 = False
-    if not has_ipv6:
-      # if ipv6 is not supported, take only ipv4 addresses
-      print('No IPv6 is support detected, disabling IPv6 resolvers...')
-      filter_ipv6 = True
-    elif getenv('GITHUB_ACTIONS') == 'true':
-      # IPv6 does not work properly in GitHub Actions
-      print('Running in GitHub Actions, disabling IPv6 resolvers...')
-      filter_ipv6 = True
+  resolvers = await resolve_resolvers(dns_resolvers)
+  print(f'Loaded {len(resolvers)} DoT resolvers.')
 
-    dns_resolver_ips = []
-    for ips in dns_resolvers.values():
-      if filter_ipv6:
-        ips = list(filter(lambda ip: isinstance(
-          ip_address(ip), IPv4Address), ips))
+  # Limit concurrent connections so 660 domains * 27 resolvers don't exhaust file descriptors
+  sem = asyncio.Semaphore(100)
 
-      # choose a resolver from each group
-      if len(ips) > 0:
-        dns_resolver_ips.append(choice(ips))
-
-    # shuffle the list to possibly get more ips
-    shuffle(dns_resolver_ips)
-
-    ares.nameservers = dns_resolver_ips
-
-  # specify timeout and lifetime
-  ares.timeout = 10
-  ares.lifetime = 10
+  async def query_resolver(
+      ip: str,
+      hostname: str,
+      dns_msg: message.QueryMessage,
+  ) -> list[IP]:
+    async with sem:
+      try:
+        response = await asyncquery.tls(
+            q=dns_msg,
+            where=ip,
+            server_hostname=hostname,
+            timeout=10.0,
+        )
+        return [
+            ip_address(rdata.to_text())
+            for rrset in response.answer
+            if rrset.rdtype in (rdatatype.A, rdatatype.AAAA)
+            for rdata in rrset
+        ]
+      except Exception:
+        return []
 
   # make ip_fetcher
   async def ip_fetcher(domain: str, query: str, ipList: IPList):
-    # get ips
-    try:
-      ips = await ares.resolve(domain, query)
-    except Exception as e:
-      print(str(e))
-      return
+    dns_msg = message.make_query(domain, query)
+    results = await asyncio.gather(
+        *(query_resolver(ip, hostname, dns_msg) for ip, hostname in resolvers)
+    )
 
-    ips = [ip_address(i) for i in ips]
+    merged_ips = list({
+        ip
+        for resolver_ips in results
+        for ip in resolver_ips
+        if is_global_ip(ip)
+    })
 
-    # print ips format 'example.com IN A [192.0.2.1, ...]'
-    print(domain, 'IN', query, ips)
-
-    # append the ips for listing
-    ipList += list(filter(isGlobalIP, ips))
+    print(domain, 'IN', query, merged_ips)
+    ipList += merged_ips
 
   return ip_fetcher
 
@@ -114,8 +169,6 @@ def read_ips(
 
   return list(ipv4Set), list(ipv6Set)
 
-# download youtubeparsed
-
 
 def download_youtubeparsed():
   url = 'https://raw.githubusercontent.com/nickspaargaren/no-google/master/categories/youtubeparsed'
@@ -126,27 +179,20 @@ def get_coroutines(
   ipv4List: list[IPv4Address],
   ipv6List: list[IPv6Address],
         ip_fetcher):
-  # make a list of threads
+
   coroutines = []
 
-  # open the youtubeparsed file
   with open('.youtubeparsed', mode='r', encoding='utf-8') as f:
 
-    # for each url in the file
     for url in f.readlines():
-
-      # strip whitespaces and '.'
       url = url.strip()
 
-      # ignore empty lines
       if url == '':
         continue
 
-      # ignore if the line starts with '#'
       if url.startswith('#'):
         continue
 
-      # make a thread for each fetch_ip call
       coroutines.append(ip_fetcher(url, 'A', ipv4List))
       coroutines.append(ip_fetcher(url, 'AAAA', ipv6List))
 
@@ -154,20 +200,16 @@ def get_coroutines(
 
 
 def write_ips(ipv4List: list[IPv4Address], ipv6List: list[IPv6Address]):
-  # filter non-global ips
-  ipv4List = list(filter(isGlobalIP, ipv4List))
-  ipv6List = list(filter(isGlobalIP, ipv6List))
+  ipv4List = list(filter(is_global_ip, ipv4List))
+  ipv6List = list(filter(is_global_ip, ipv6List))
 
-  # sort ips before writing
   ipv4List.sort()
   ipv6List.sort()
 
   with open(constants.IPv4_LIST_PATH, mode='w', encoding='utf-8') as f:
-
     f.write('\n'.join(map(str, ipv4List)) + '\n')
 
   with open(constants.IPv6_LIST_PATH, mode='w', encoding='utf-8') as f:
-
     f.write('\n'.join(map(str, ipv6List)) + '\n')
 
 
@@ -183,7 +225,7 @@ async def launch():
   download_youtubeparsed()
 
   # get ip fetcher
-  ip_fetcher = get_ip_fetcher()
+  ip_fetcher = await get_ip_fetcher()
 
   # get coroutines
   coroutines = get_coroutines(ipv4List, ipv6List, ip_fetcher)

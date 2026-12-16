@@ -1,5 +1,6 @@
-import yaml
 import ipaddress
+
+import yaml
 
 
 def main():
@@ -10,9 +11,12 @@ def main():
     def increase_indent(self, flow=False, indentless=False):
       return super().increase_indent(flow, False)
 
-  def ip_sort_key(ip_str):
-    ip = ipaddress.ip_address(ip_str)
-    return (ip.version, ip)
+  def ip_sort_key(resolver):
+    try:
+      ip = ipaddress.ip_address(resolver)
+      return (ip.version, ip)
+    except:
+      return (999, resolver)
 
   with open("dns_resolvers.yml", "r") as file:
     resolvers = yaml.safe_load(file)

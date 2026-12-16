@@ -1,137 +1,107 @@
-AdGuard DNS Non-filtering:
-  - 94.140.14.140
-  - 94.140.14.141
-  - 2a10:50c0::1:ff
-  - 2a10:50c0::2:ff
+AdGuard DNS:
+  - unfiltered.adguard-dns.com
 AliDNS:
-  - 223.5.5.5
-  - 223.6.6.6
-Alternate DNS:
-  - 76.76.19.19
-  - 76.223.122.150
-  - 2602:fcbc::ad
-  - 2602:fcbc:2::ad
-CFIEC IPv6 Public DNS:
-  - 240c::6644
-  - 240c::6666
-CNNIC SDNS:
-  - 1.2.4.8
-  - 210.2.4.8
+  - dns.alidns.com
+Andrews & Arnold:
+  - dns.aa.net.uk
+Applied Privacy:
+  - dot1.applied-privacy.net
+Artikel10:
+  - dns.artikel10.org
+BebasID (BebasDNS):
+  - unfiltered.dns.bebasid.com
+CISCO Umbrella:
+  - dns.umbrella.com
+CMRG DNS:
+  - dns.cmrg.net
+CZ.NIC ODVR:
+  - odvr.nic.cz
 Cira Canadian Shield DNS:
-  - 149.112.121.10
-  - 149.112.122.10
-  - 2620:10A:80BB::10
-  - 2620:10A:80BC::10
-Cisco Umbrella:
-  - 208.67.220.220
-  - 208.67.222.222
-  - 2620:119:35::35
-  - 2620:119:53::53
+  - private.canadianshield.cira.ca
+CleanBrowsing:
+  - dns.cleanbrowsing.org
+  - security-filter-dns.cleanbrowsing.org
 Cloudflare:
-  - 1.0.0.1
-  - 1.1.1.1
-  - 2606:4700:4700::1001
-  - 2606:4700:4700::1111
-Comcast Xfinity DNS:
-  - 75.75.75.75
-  - 75.75.76.76
-  - 2001:558:feed::1
-  - 2001:558:feed::2
-Comodo Secure DNS:
-  - 8.20.247.20
-  - 8.26.56.26
-Control D Unfiltered:
-  - 76.76.2.0
-  - 76.76.10.0
-  - '2606:1a40::'
-  - '2606:1a40:1::'
+  - one.one.one.one
+Control D:
+  - p0.freedns.controld.com
 DNS.SB:
-  - 45.11.45.11
-  - 185.222.222.222
-  - '2a09::'
-  - '2a11::'
-DNS.WATCH:
-  - 84.200.69.80
-  - 84.200.70.40
-  - 2001:1608:10:25::1c04:b12f
-  - 2001:1608:10:25::9249:d69b
+  - dot.sb
+DNS4EU:
+  - unfiltered.joindns4.eu
 DNSFilter:
-  - 103.247.36.9
-  - 103.247.36.36
-  - 103.247.37.9
-  - 103.247.37.37
-DNSPod Public DNS+:
-  - 119.28.28.28
-  - 119.29.29.29
+  - dns1.dnsfilter.com
+  - dns2.dnsfilter.com
+DNSPod:
+  - dot.pub
 DNSpai:
   - 101.226.4.6
   - 218.30.118.6
-Freenom World:
-  - 80.80.80.80
-  - 80.80.81.81
+Deutsche Telekom:
+  - dns.telekom.de
+Digitalcourage:
+  - dns2.digitalcourage.de
+  - dns3.digitalcourage.de
+Digitale Gesellschaft:
+  - dns.digitale-gesellschaft.ch
+Digitalsize:
+  - dns.digitalsize.net
+Dremaxx DNS:
+  - open.dns.dremaxx.com
+FDN (French Data Network):
+  - ns0.fdn.fr
+  - ns1.fdn.fr
+FlokiNET:
+  - nl.resolv.flokinet.net
+  - ro.resolv.flokinet.net
+Freifunk Muenchen (FFMUC):
+  - dot.ffmuc.net
 Gcore:
-  - 2.56.220.2
-  - 95.85.95.85
-  - 2a03:90c0:9992::1
-  - 2a03:90c0:999d::1
+  - gcoredns.com
+GetDNS (Stubby developers):
+  - getdnsapi.net
 Google Public DNS:
-  - 8.8.4.4
-  - 8.8.8.8
-  - 2001:4860:4860::8844
-  - 2001:4860:4860::8888
+  - dns.google
 Hurricane Electric:
-  - 74.82.42.42
-  - 2001:470:20::2
+  - ordns.he.net
+IIJ:
+  - public.dns.iij.jp
+LibreDNS:
+  - dot.libredns.gr
 Mullvad DNS:
-  - 194.242.2.2
-  - 2a07:e340::2
-Neustar:
-  - 156.154.70.1
-  - 156.154.71.1
-  - 2610:a1:1018::1
-  - 2610:a1:1019::1
+  - dns.mullvad.net
+NWPS.fi:
+  - unfiltered.ns.nwps.fi
 NextDNS:
-  - 45.90.28.167
-  - 45.90.30.167
-  - 2a07:a8c0::82:86df
-  - 2a07:a8c1::82:86df
+  - dns.nextdns.io
+Njalla:
+  - dns.njal.la
 OpenDNS:
-  - 208.67.220.220
-  - 208.67.222.222
-  - 2620:0:ccc::2
-  - 2620:0:ccd::2
+  - dns.opendns.com
+  - sandbox.opendns.com
+Quad101 (TWNIC):
+  - dns.twnic.tw
 Quad9:
-  - 9.9.9.9
-  - 149.112.112.112
-  - 2620:fe::9
-  - 2620:fe::fe
-SafeDNS:
-  - 195.46.39.39
-  - 195.46.39.40
-SafeServe by Namecheap:
-  - 198.54.117.10
-  - 198.54.117.11
+  - dns.quad9.net
+  - dns10.quad9.net
+RethinkDNS:
+  - max.rethinkdns.com
+SWITCH:
+  - dns.switch.ch
+SafeServe:
+  - safeservedns.com
+Seby DNS:
+  - dot.seby.io
 Tiarap:
-  - 174.138.21.128
-  - 188.166.206.224
-  - 2400:6180:0:d0::5f6e:4001
-UltraDNS:
-  - 64.6.64.6
-  - 64.6.65.6
-  - 2620:74:1b::1:1
-  - 2620:74:1c::2:2
+  - dot.tiar.app
 UncensoredDNS:
-  - 89.233.43.71
-  - 91.239.100.100
-  - '2001:67c:28a4::'
-  - '2a01:3a0:53:53::'
-Verisign:
-  - 64.6.64.6
-  - 64.6.65.6
-  - 2620:74:1b::1:1
-  - 2620:74:1c::2:2
+  - anycast.uncensoreddns.org
+  - unicast.uncensoreddns.org
+Wikimedia DNS:
+  - wikimedia-dns.org
 Yandex.DNS:
-  - 77.88.8.1
-  - 77.88.8.8
-  - 2a02:6b8::feed:0ff
-  - 2a02:6b8:0:1::feed:0ff
+  - common.dot.dns.yandex.net
+dnsHome.de:
+  - dns.dnshome.de
+ibksturm:
+  - ibksturm.synology.me
