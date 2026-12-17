@@ -176,6 +176,7 @@ add list=youtube address=108.160.169.0/24
 add list=youtube address=108.160.170.0/24
 add list=youtube address=108.160.172.0/23
 add list=youtube address=108.177.8.0/21
+add list=youtube address=108.177.93.0/24
 add list=youtube address=108.177.96.0/23
 add list=youtube address=108.177.98.0/24
 add list=youtube address=108.177.103.0/24
@@ -823,6 +824,7 @@ add list=youtube address=2607:f8b0:4001:c76::/64
 add list=youtube address=2607:f8b0:4001:c79::/64
 add list=youtube address=2607:f8b0:4001:c7b::/64
 add list=youtube address=2607:f8b0:4001:c7d::/64
+add list=youtube address=2607:f8b0:4001:c81::/64
 add list=youtube address=2607:f8b0:4002:1f::/64
 add list=youtube address=2607:f8b0:4002:800::/62
 add list=youtube address=2607:f8b0:4002:804::/64

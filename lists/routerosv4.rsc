@@ -176,6 +176,7 @@ add list=youtube address=108.160.169.0/24
 add list=youtube address=108.160.170.0/24
 add list=youtube address=108.160.172.0/23
 add list=youtube address=108.177.8.0/21
+add list=youtube address=108.177.93.0/24
 add list=youtube address=108.177.96.0/23
 add list=youtube address=108.177.98.0/24
 add list=youtube address=108.177.103.0/24
